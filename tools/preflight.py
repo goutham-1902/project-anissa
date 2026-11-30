@@ -57,9 +57,15 @@ def main():
             working_link_max_age(control)
         except (ValueError, TypeError, OverflowError):
             problems.append('working-link freshness policy is invalid')
+        from project.application_assistance import CONTROL_KEY, assistance_policy_version
+        try:
+            assistance_policy_version(control)
+        except ValueError as exc:
+            problems.append(str(exc))
         if control.get('planning_mode') not in (None,'','FLAT','BUCKET_FIRST'):
             problems.append('unsupported agenda planning mode')
-        if control.get('planning_mode') == 'BUCKET_FIRST' or control.get('canonical_application_email'):
+        if (control.get('planning_mode') == 'BUCKET_FIRST'
+                or control.get('canonical_application_email') or CONTROL_KEY in control):
             from logic.mail_identity import check_mail_identity
             expected=control.get('canonical_application_email')
             if not check_mail_identity(expected,{'email':expected})['ok']:

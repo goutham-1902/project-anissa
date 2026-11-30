@@ -64,6 +64,12 @@ atomic. Live mail workflows validate a fresh connector profile (and a separate
 portal identity when applicable); local configuration checks alone are not
 authentication, and no email-sending authority is added.
 
+Installations can opt into requested administrative correspondence and factual
+portal assistance through a private workbook policy. The assistance preflight
+checks that policy and supplied current account observations. It lets workflows
+prepare unsent drafts, enter verified factual fields and save reversible forms.
+Users retain substantive writing, final certification, payment and submission.
+
 Task briefs also carry a verified working link or an explicit missing-link
 diagnostic and recovery action. Source authority, relevance and entrypoint
 checks are recorded with a date; expired or unsafe URLs are withheld. This

@@ -83,6 +83,11 @@ def build_parser() -> argparse.ArgumentParser:
     mail.add_argument("--profile-json", help="fresh current-workflow connector profile, not a saved assertion")
     mail.add_argument("--operation", choices=["gmail", "outreach", "portal"], default="gmail")
     mail.add_argument("--portal-email")
+    assistance = commands.add_parser("application-assistance-preflight")
+    campaign_commands.append(assistance)
+    assistance.add_argument("--action", required=True)
+    assistance.add_argument("--profile-json", help="fresh current-workflow connector profile, not a saved assertion")
+    assistance.add_argument("--portal-email")
     detail = commands.add_parser("task-detail")
     campaign_commands.append(detail)
     detail.add_argument("task_id")
@@ -210,14 +215,20 @@ def main(argv=None) -> int:
         result = agenda.control()
     elif args.cmd == "gate":
         result = core.effective_gate(agenda_id=agenda_id)
-    elif args.cmd == "mail-preflight":
+    elif args.cmd in {"mail-preflight", "application-assistance-preflight"}:
         from logic.mail_identity import check_mail_identity
+        from project.application_assistance import check_application_assistance
         try:
             profile = json.loads(args.profile_json) if args.profile_json else None
         except (ValueError, TypeError):
             profile = None
-        result = check_mail_identity(agenda.control().get("canonical_application_email"), profile,
-            operation=args.operation, portal_email=args.portal_email)
+        control = agenda.control()
+        if args.cmd == "mail-preflight":
+            result = check_mail_identity(control.get("canonical_application_email"), profile,
+                operation=args.operation, portal_email=args.portal_email)
+        else:
+            result = check_application_assistance(control, profile,
+                action=args.action, portal_email=args.portal_email)
         if core.effective_gate(agenda_id=agenda_id).get("effective_mode") != "LIVE":
             result = {"ok": False, "blocked": True, "reason": "Agenda is not effective LIVE"}
         print(json.dumps(result, separators=(",", ":")))

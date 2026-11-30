@@ -34,6 +34,11 @@ scheduled work.
 ## Safety boundaries
 
 - Never submit an application or send a message as the user.
+- On a specific user request and with a recorded installation policy, prepare
+  unsent administrative drafts or help complete verified factual portal fields.
+  Require fresh mail identity and a separately observed portal identity for
+  portal work. The user writes substantive prose and performs final
+  certifications and payments.
 - Never invent eligibility, funding, experience, results, authorship or status.
 - Completed tasks require evidence; blocked tasks require an unblock action.
 - Use the workbook gateway for every agenda mutation.
